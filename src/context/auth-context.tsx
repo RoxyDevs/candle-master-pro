@@ -6,9 +6,11 @@ import { app } from '@/firebase/config'; // Ensure the path is correct
 import { useRouter } from 'next/navigation';
 
 const auth = getAuth(app);
+const SUPER_USER_EMAIL = "roxdev2023@gmail.com";
 
 interface AuthContextType {
   user: User | null;
+  isSuperUser: boolean;
   loading: boolean;
   login: (email: string, pass: string) => Promise<any>;
   signup: (email: string, pass: string) => Promise<any>;
@@ -19,12 +21,18 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [isSuperUser, setIsSuperUser] = useState(false);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
+      if (user && user.email === SUPER_USER_EMAIL) {
+        setIsSuperUser(true);
+      } else {
+        setIsSuperUser(false);
+      }
       setLoading(false);
     });
 
@@ -47,6 +55,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const value = {
     user,
+    isSuperUser,
     loading,
     login,
     signup,
