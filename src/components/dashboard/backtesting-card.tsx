@@ -35,17 +35,17 @@ export default function BacktestingCard() {
             <div>
                 <Percent className="h-5 w-5 mx-auto text-muted-foreground mb-1" />
                 <p className="text-xs text-muted-foreground">Win Rate</p>
-                <p className="text-lg font-semibold">{backtestingResults.winRate}%</p>
+                <p className="text-lg font-semibold">{isClient ? `${backtestingResults.winRate}%` : '...'}</p>
             </div>
             <div>
                 <DollarSign className="h-5 w-5 mx-auto text-muted-foreground mb-1" />
                 <p className="text-xs text-muted-foreground">P/L</p>
-                <p className="text-lg font-semibold text-green-600">${backtestingResults.profitLoss.toLocaleString()}</p>
+                <p className="text-lg font-semibold text-green-600">{isClient ? `$${backtestingResults.profitLoss.toLocaleString('en-US')}`: '...'}</p>
             </div>
             <div>
                 <Ratio className="h-5 w-5 mx-auto text-muted-foreground mb-1" />
                 <p className="text-xs text-muted-foreground">Profit Factor</p>
-                <p className="text-lg font-semibold">{backtestingResults.profitFactor}</p>
+                <p className="text-lg font-semibold">{isClient ? backtestingResults.profitFactor : '...'}</p>
             </div>
         </div>
         <div className="h-[150px] w-full">
