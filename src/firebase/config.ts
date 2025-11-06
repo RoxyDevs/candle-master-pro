@@ -6,12 +6,12 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "REDACTED",
-  authDomain: "REDACTED",
-  projectId: "REDACTED",
-  storageBucket: "REDACTED",
-  messagingSenderId: "REDACTED",
-  appId: "REDACTED"
+  "projectId": "studio-9284662673-c0db3",
+  "appId": "1:870415697617:web:da0ca6cb42c40d544ae7f0",
+  "apiKey": "AIzaSyCH8W3sK9AztuaqN5uC9ZYimjb_bc_-1PM",
+  "authDomain": "studio-9284662673-c0db3.firebaseapp.com",
+  "storageBucket": "studio-9284662673-c0db3.appspot.com",
+  "messagingSenderId": "870415697617"
 };
 
 // Initialize Firebase
