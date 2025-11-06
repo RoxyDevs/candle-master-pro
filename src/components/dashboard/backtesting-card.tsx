@@ -5,6 +5,7 @@ import { History, Percent, DollarSign, Ratio } from "lucide-react"
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart"
 import type { ChartConfig } from "@/components/ui/chart"
+import { useState, useEffect } from "react"
 
 const chartConfig = {
   profit: {
@@ -14,6 +15,12 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function BacktestingCard() {
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
   return (
     <Card>
       <CardHeader>
@@ -42,17 +49,19 @@ export default function BacktestingCard() {
             </div>
         </div>
 
-        <div>
-            <ChartContainer config={chartConfig} className="h-[150px] w-full">
-                <ResponsiveContainer>
-                    <BarChart data={backtestingResults.performance} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
-                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
-                        <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
-                        <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                        <Bar dataKey="profit" fill="var(--color-profit)" radius={4} />
-                    </BarChart>
-                </ResponsiveContainer>
-            </ChartContainer>
+        <div className="h-[150px] w-full">
+            {isClient && (
+              <ChartContainer config={chartConfig}>
+                  <ResponsiveContainer>
+                      <BarChart data={backtestingResults.performance} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
+                          <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                          <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
+                          <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+                          <Bar dataKey="profit" fill="var(--color-profit)" radius={4} />
+                      </BarChart>
+                  </ResponsiveContainer>
+              </ChartContainer>
+            )}
         </div>
       </CardContent>
     </Card>
