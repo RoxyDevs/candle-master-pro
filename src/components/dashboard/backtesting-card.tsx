@@ -48,9 +48,8 @@ export default function BacktestingCard() {
                 <p className="text-lg font-semibold">{backtestingResults.profitFactor}</p>
             </div>
         </div>
-
         <div className="h-[150px] w-full">
-            {isClient && (
+            {isClient ? (
               <ChartContainer config={chartConfig}>
                   <ResponsiveContainer>
                       <BarChart data={backtestingResults.performance} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
@@ -61,6 +60,8 @@ export default function BacktestingCard() {
                       </BarChart>
                   </ResponsiveContainer>
               </ChartContainer>
+            ) : (
+              <div className="h-[150px] w-full animate-pulse rounded-lg bg-muted" />
             )}
         </div>
       </CardContent>
