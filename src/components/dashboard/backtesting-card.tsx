@@ -10,7 +10,7 @@ import { useState, useEffect } from "react"
 const chartConfig = {
   profit: {
     label: "Profit",
-    color: "hsl(var(--chart-2))",
+    color: "hsl(var(--chart-1))",
   },
 } satisfies ChartConfig
 
@@ -40,7 +40,7 @@ export default function BacktestingCard() {
             <div>
                 <DollarSign className="h-5 w-5 mx-auto text-muted-foreground mb-1" />
                 <p className="text-xs text-muted-foreground">P/L</p>
-                <p className="text-lg font-semibold text-green-600">{isClient ? `$${backtestingResults.profitLoss.toLocaleString('en-US')}`: '...'}</p>
+                <p className="text-lg font-semibold text-green-400">{isClient ? `$${backtestingResults.profitLoss.toLocaleString('en-US')}`: '...'}</p>
             </div>
             <div>
                 <Ratio className="h-5 w-5 mx-auto text-muted-foreground mb-1" />

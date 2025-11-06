@@ -1,37 +1,37 @@
-# Firebase Studio
+# CandleMaster Pro
 
-This is a NextJS starter in Firebase Studio.
+This is a Next.js starter project for a sophisticated trading analysis application, built with Firebase Studio. 
 
-To get started, take a look at src/app/page.tsx.
+Development and design by **RoxDev**.
 
-## Solución de Errores de Hidratación (Hydration Errors)
+## Solving Hydration Errors
 
-Durante el desarrollo, pueden surgir "errores de hidratación". Estos ocurren cuando el HTML generado por el servidor no coincide con el que renderiza el cliente la primera vez. Esto es común en Next.js cuando se usan componentes que dependen de APIs del navegador o de valores que cambian en cada renderizado.
+During development, "hydration errors" can occur. These happen when the server-generated HTML does not match the initial client-side render. This is a common issue in Next.js when components rely on browser-specific APIs or values that change with each render.
 
-A continuación se detallan los pasos que se tomaron para solucionar estos errores en la aplicación.
+Here are the steps taken to resolve these errors in the application.
 
-### ¿Qué es un error de hidratación?
+### What is a Hydration Error?
 
-La "hidratación" es el proceso que usa React para hacer que el HTML estático (pre-renderizado en el servidor) sea interactivo en el navegador, añadiendo los controladores de eventos de JavaScript. Si el HTML del servidor y el del cliente no son idénticos, React no sabe cómo "hidratar" la página y muestra un error.
+"Hydration" is the process React uses to make static, server-rendered HTML interactive in the browser by attaching JavaScript event handlers. If the server and client HTML are not identical, React doesn't know how to "hydrate" the page and throws an error.
 
-Las causas comunes son:
-- Uso de `window` o `document` en el renderizado inicial.
-- Uso de valores dinámicos como `Math.random()` o `new Date()`.
-- Formateo de fechas o números con `toLocaleString()`, que puede variar entre el servidor y el cliente.
+Common causes include:
+- Using `window` or `document` during the initial render.
+- Using dynamic values like `Math.random()` or `new Date()`.
+- Formatting dates or numbers with `toLocaleString()`, which can vary between server and client locales.
 
-### Paso 1: `candlestick-chart.tsx`
+### Step 1: `candlestick-chart.tsx`
 
-- **Problema:** El componente del gráfico (`ComposedChart` de `recharts`) intentaba renderizarse en el servidor, pero su renderizado final dependía de cálculos del lado del cliente, causando una discrepancia.
-- **Solución:** Se implementó un estado `isClient` que se inicializa en `false` y se actualiza a `true` dentro de un hook `useEffect`. El gráfico ahora solo se renderiza cuando `isClient` es `true`, asegurando que el renderizado ocurra únicamente en el navegador y no en el servidor.
+-   **Problem:** The chart component (`ComposedChart` from `recharts`) attempted to render on the server, but its final output depended on client-side calculations, causing a mismatch.
+-   **Solution:** An `isClient` state was implemented, initialized to `false` and updated to `true` within a `useEffect` hook. The chart now only renders when `isClient` is `true`, ensuring that rendering occurs exclusively in the browser and not on the server.
 
-### Paso 2: `backtesting-card.tsx`
+### Step 2: `backtesting-card.tsx`
 
-Este componente tenía dos problemas de hidratación.
+This component had two hydration issues.
 
-1.  **Formato de número inconsistente:**
-    - **Problema:** El método `toLocaleString()` se usó para formatear el valor de `profitLoss`. Este método puede producir resultados diferentes en el servidor y en el cliente según la configuración regional (`locale`) de cada entorno. El servidor podría usar un `locale` de EE. UU. (`15,230.50`) y el cliente un `locale` europeo (`15.230,5`), causando un desajuste.
-    - **Solución:** Se especificó un `locale` explícito (`en-US`) en la llamada: `backtestingResults.profitLoss.toLocaleString('en-US')`. Esto garantiza que el formato del número sea consistente en ambos entornos.
+1.  **Inconsistent Number Formatting:**
+    -   **Problem:** The `toLocaleString()` method was used to format the `profitLoss` value. This method can produce different results on the server and client depending on each environment's locale settings. The server might use a US locale (`15,230.50`) while the client uses a European locale (`15.230,5`), causing a mismatch.
+    -   **Solution:** An explicit locale (`en-US`) was specified in the call: `backtestingResults.profitLoss.toLocaleString('en-US')`. This ensures consistent number formatting across both environments.
 
-2.  **Renderizado de valores dinámicos:**
-    - **Problema:** Similar al gráfico anterior, los valores como la tasa de ganancia (`winRate`) y el factor de beneficio (`profitFactor`) se renderizaban inmediatamente. Aunque no son inherentemente dinámicos como una fecha, es una buena práctica asegurarse de que todos los datos dinámicos o calculados se rendericen del lado del cliente para evitar cualquier posible desajuste.
-    - **Solución:** Se aplicó el mismo patrón `isClient` que en el gráfico. Los valores dentro de la tarjeta ahora muestran un estado de carga (`...`) en el servidor y solo se renderizan con sus valores reales en el cliente, evitando así el error de hidratación.
+2.  **Rendering of Dynamic Values:**
+    -   **Problem:** Similar to the chart, values like `winRate` and `profitFactor` were rendered immediately. While not inherently as dynamic as a date, it is a best practice to ensure all dynamic or calculated data is rendered on the client-side to prevent any potential mismatch.
+    -   **Solution:** The same `isClient` pattern was applied as in the chart. The values inside the card now display a loading state (`...`) on the server and only render their actual values on the client, thereby preventing the hydration error.

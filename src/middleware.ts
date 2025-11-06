@@ -2,18 +2,18 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get('firebaseAuthToken'); // Suponiendo que guardas el token en una cookie
+  const token = request.cookies.get('firebaseAuthToken'); // Assuming you save the token in a cookie
   const { pathname } = request.nextUrl;
 
-  // Rutas que no requieren autenticación
+  // Routes that do not require authentication
   const publicPaths = ['/login'];
 
-  // Si el usuario no está autenticado y пытается acceder a una ruta protegida
+  // If the user is not authenticated and tries to access a protected route
   if (!token && !publicPaths.includes(pathname)) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
   
-  // Si el usuario está autenticado y пытается acceder a la página de login, redirige al dashboard
+  // If the user is authenticated and tries to access the login page, redirect to the dashboard
   if (token && publicPaths.includes(pathname)) {
     return NextResponse.redirect(new URL('/', request.url));
   }
@@ -21,7 +21,7 @@ export function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Configuración del middleware para que se ejecute en las rutas deseadas
+// Middleware configuration to run on desired routes
 export const config = {
   matcher: [
     /*

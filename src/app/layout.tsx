@@ -4,31 +4,31 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/context/auth-context';
 
 export const metadata: Metadata = {
-  title: 'CandleMaster Pro | Análisis de Trading Avanzado',
-  description: 'Análisis de patrones de velas, backtesting de estrategias y señales de trading en tiempo real para optimizar tus inversiones. Potenciado por IA.',
-  keywords: ['trading', 'candlestick', 'análisis técnico', 'criptomonedas', 'forex', 'inversiones', 'IA'],
-  authors: [{ name: 'CandleMaster Pro' }],
+  title: 'CandleMaster Pro | Advanced Trading Analysis',
+  description: 'Candlestick pattern analysis, strategy backtesting, and real-time trading signals to optimize your investments. Powered by AI.',
+  keywords: ['trading', 'candlestick', 'technical analysis', 'crypto', 'forex', 'investments', 'AI'],
+  authors: [{ name: 'RoxDev' }],
   openGraph: {
-    title: 'CandleMaster Pro | Análisis de Trading Avanzado',
-    description: 'Eleva tu trading con análisis de patrones de velas, backtesting y señales de trading en tiempo real.',
-    url: 'https://candlemaster.pro', // Cambia esto a tu dominio real
+    title: 'CandleMaster Pro | Advanced Trading Analysis',
+    description: 'Elevate your trading with candlestick pattern analysis, backtesting, and real-time trading signals.',
+    url: 'https://candlemaster.pro', // Change this to your actual domain
     siteName: 'CandleMaster Pro',
     images: [
       {
-        url: 'https://picsum.photos/seed/og-image/1200/630', // Recomiendo cambiar esta imagen por una propia
+        url: 'https://picsum.photos/seed/og-image/1200/630', // It's recommended to change this to your own image
         width: 1200,
         height: 630,
-        alt: 'Dashboard de CandleMaster Pro',
+        alt: 'CandleMaster Pro Dashboard',
       },
     ],
-    locale: 'es_ES',
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CandleMaster Pro | Análisis de Trading Avanzado',
-    description: 'Análisis de patrones de velas, backtesting y señales de trading en tiempo real.',
-    images: ['https://picsum.photos/seed/og-image/1200/630'], // Recomiendo cambiar esta imagen por una propia
+    title: 'CandleMaster Pro | Advanced Trading Analysis',
+    description: 'Candlestick pattern analysis, backtesting, and real-time trading signals.',
+    images: ['https://picsum.photos/seed/og-image/1200/630'], // It's recommended to change this to your own image
   },
 };
 
@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

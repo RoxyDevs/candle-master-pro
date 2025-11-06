@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getAuth, onAuthStateChanged, User, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { app } from '@/firebase/config'; // Asegúrate de que la ruta sea correcta
+import { app } from '@/firebase/config'; // Ensure the path is correct
 import { useRouter } from 'next/navigation';
 
 const auth = getAuth(app);

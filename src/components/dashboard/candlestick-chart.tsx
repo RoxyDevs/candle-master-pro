@@ -32,7 +32,7 @@ export default function CandlestickChart() {
         <CardDescription>Price and Volume for selected asset.</CardDescription>
       </CardHeader>
       <CardContent>
-        {isClient && (
+        {isClient ? (
           <ChartContainer config={chartConfig} className="h-[350px] w-full">
             <ResponsiveContainer>
               <ComposedChart data={ohlcvData}>
@@ -85,6 +85,8 @@ export default function CandlestickChart() {
               </ComposedChart>
             </ResponsiveContainer>
           </ChartContainer>
+        ) : (
+          <div className="h-[350px] w-full animate-pulse rounded-lg bg-muted" />
         )}
       </CardContent>
     </Card>

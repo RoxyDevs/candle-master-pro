@@ -20,13 +20,13 @@ export default function SignalsCard() {
               <div
                 className={cn(
                   "flex h-8 w-8 items-center justify-center rounded-full",
-                  signal.type === 'BUY' ? 'bg-green-100 dark:bg-green-900' : 'bg-red-100 dark:bg-red-900'
+                  signal.type === 'BUY' ? 'bg-green-900' : 'bg-red-900'
                 )}
               >
                 {signal.type === 'BUY' ? (
-                  <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  <TrendingUp className="h-5 w-5 text-green-400" />
                 ) : (
-                  <TrendingDown className="h-5 w-5 text-red-600 dark:text-red-400" />
+                  <TrendingDown className="h-5 w-5 text-red-400" />
                 )}
               </div>
               <div className="flex-1">
