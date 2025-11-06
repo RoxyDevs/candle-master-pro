@@ -3,8 +3,32 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'CandleMaster Pro',
-  description: 'Advanced candlestick pattern analysis and trading signals.',
+  title: 'CandleMaster Pro | Análisis de Trading Avanzado',
+  description: 'Análisis de patrones de velas, backtesting de estrategias y señales de trading en tiempo real para optimizar tus inversiones. Potenciado por IA.',
+  keywords: ['trading', 'candlestick', 'análisis técnico', 'criptomonedas', 'forex', 'inversiones', 'IA'],
+  authors: [{ name: 'CandleMaster Pro' }],
+  openGraph: {
+    title: 'CandleMaster Pro | Análisis de Trading Avanzado',
+    description: 'Eleva tu trading con análisis de patrones de velas, backtesting y señales de trading en tiempo real.',
+    url: 'https://candlemaster.pro', // Cambia esto a tu dominio real
+    siteName: 'CandleMaster Pro',
+    images: [
+      {
+        url: 'https://picsum.photos/seed/og-image/1200/630', // Recomiendo cambiar esta imagen por una propia
+        width: 1200,
+        height: 630,
+        alt: 'Dashboard de CandleMaster Pro',
+      },
+    ],
+    locale: 'es_ES',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CandleMaster Pro | Análisis de Trading Avanzado',
+    description: 'Análisis de patrones de velas, backtesting y señales de trading en tiempo real.',
+    images: ['https://picsum.photos/seed/og-image/1200/630'], // Recomiendo cambiar esta imagen por una propia
+  },
 };
 
 export default function RootLayout({
