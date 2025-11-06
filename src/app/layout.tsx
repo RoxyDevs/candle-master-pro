@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/context/auth-context';
+import AnimatedBackground from '@/components/ui/animated-background';
 
 export const metadata: Metadata = {
   title: 'CandleMaster Pro | Advanced Trading Analysis',
@@ -46,7 +47,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AuthProvider>
-          {children}
+          <AnimatedBackground />
+          <div className="relative z-10">
+            {children}
+          </div>
           <Toaster />
         </AuthProvider>
       </body>

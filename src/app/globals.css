@@ -36,30 +36,28 @@ body {
   }
 
   .dark {
-    --background: 220 15% 15%;
-    --foreground: 210 29% 84%;
-    --card: 220, 15%, 20%;
-    --card-foreground: 210 29% 84%;
-    --popover: 220 15% 15%;
-    --popover-foreground: 210 29% 84%;
-    --primary: 45 90% 55%;
-    --primary-foreground: 220 15% 15%;
-    --secondary: 220 15% 25%;
-    --secondary-foreground: 210 29% 84%;
-    --muted: 220 15% 25%;
-    --muted-foreground: 210 29% 65%;
-    --accent: 207 70% 53%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 30%;
-    --input: 220 15% 30%;
-    --ring: 207 70% 53%;
-    --chart-1: 140 70% 45%;
-    --chart-2: 0 70% 50%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 215 20% 65%;
+    --radius: 0.5rem;
+    --chart-1: #00b894; /* Green for bullish candles */
+    --chart-2: #ff4757; /* Red for bearish candles */
   }
 }
 
@@ -69,5 +67,14 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@keyframes move-bg {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
   }
 }
